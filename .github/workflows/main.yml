@@ -10,7 +10,8 @@ jobs:
       - name: Send Discord message
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          USER_ID: ${{ secrets.USER_ID }}
         run: |
           curl -X POST "$WEBHOOK_URL" \
             -H "Content-Type: application/json" \
-            -d '{"content":"Το Steal an Egg Notifier λειτουργεί!"}'
+            -d "{\"content\":\"<@$USER_ID> 🔔 Το Steal an Egg Notifier λειτουργεί!\",\"allowed_mentions\":{\"users\":[\"$USER_ID\"]}}"
