@@ -8,9 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Discord message
-        run: |
-          curl -H "Content-Type: application/json" \
-          -d '{"content":"✅ Το Steal an Egg Notifier λειτουργεί!"}' \
-          "$WEBHOOK_URL"
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: |
+          curl -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d '{"content":"Το Steal an Egg Notifier λειτουργεί!"}'
