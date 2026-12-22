@@ -1,6 +1,6 @@
 name: Egg Notifier
 
-on:
+"on":
   workflow_dispatch:
 
 jobs:
